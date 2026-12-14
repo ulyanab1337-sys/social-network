@@ -1,0 +1,222 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "email": "admin@mail.ru",
+      "password": "1234567",
+      "name": "Администратор",
+      "role": "admin",
+      "avatar": "👑",
+      "bio": "Главный администратор соцсети",
+      "isBlocked": false
+    },
+    {
+      "id": 2,
+      "email": "user@mail.ru",
+      "password": "user123",
+      "name": "Иван Иванов",
+      "role": "admin",
+      "avatar": "👽",
+      "bio": "Люблю программировать на Angular.",
+      "isBlocked": false
+    },
+    {
+      "id": 3,
+      "email": "ulyana@mail.ru",
+      "password": "123456",
+      "name": "Ульяна Бабушкина",
+      "role": "user",
+      "avatar": "🌟",
+      "bio": "Йоу",
+      "isBlocked": false
+    },
+    {
+      "id": 4,
+      "email": "pypypy@mail.ru",
+      "password": "admin123",
+      "name": "Дмитрий Ицков ",
+      "role": "user",
+      "avatar": "🎸",
+      "isBlocked": false,
+      "bio": "RR"
+    },
+    {
+      "id": 5,
+      "email": "iuiuiuiuiu@mail.ru",
+      "password": "1147258",
+      "name": "elyaplugg!!!",
+      "role": "user",
+      "avatar": "🐼",
+      "isBlocked": false,
+      "bio": "WWW\n"
+    }
+  ],
+  "posts": [
+    {
+      "id": 1,
+      "userId": 2,
+      "authorName": "Иван Иванов",
+      "text": "Привет, это мой первый пост в соцсети!",
+      "date": "2025-01-15T10:00:00.000Z",
+      "likes": 12,
+      "likedBy": [
+        1
+      ]
+    },
+    {
+      "id": 2,
+      "userId": 1,
+      "authorName": "Администратор",
+      "text": "Добро пожаловать в нашу социальную сеть!",
+      "date": "2025-01-16T12:30:00.000Z",
+      "likes": 21,
+      "likedBy": []
+    },
+    {
+      "id": 3,
+      "userId": 1,
+      "authorName": "Администратор",
+      "text": "Как дела?",
+      "date": "2026-12-12T16:58:03.588Z",
+      "likes": 6,
+      "likedBy": [
+        1
+      ]
+    },
+    {
+      "id": 4,
+      "userId": 3,
+      "authorName": "Ульяна Бабушкина",
+      "text": "Привет! Это мой первый пост!",
+      "date": "2026-12-11T19:45:44.597Z",
+      "likes": 6,
+      "likedBy": []
+    },
+    {
+      "id": 6,
+      "userId": 4,
+      "authorName": "Дмитрий Ицков ",
+      "text": "Прив",
+      "date": "2026-12-12T19:07:23.955Z",
+      "likes": 2,
+      "likedBy": []
+    }
+  ],
+  "comments": [
+    {
+      "id": 1,
+      "postId": 1,
+      "authorName": "Администратор",
+      "text": "Отличный первый пост!",
+      "date": "2025-01-15T12:00:00.000Z",
+      "userId": 1
+    },
+    {
+      "id": 2,
+      "postId": 2,
+      "authorName": "Ульяна Бабушкина",
+      "text": "привет!",
+      "date": "2026-12-11T20:10:29.778Z",
+      "userId": 3
+    },
+    {
+      "id": 3,
+      "postId": 2,
+      "authorName": "Ульяна Бабушкина",
+      "text": "как дела?",
+      "date": "2026-12-11T20:12:00.430Z",
+      "userId": 3
+    },
+    {
+      "id": 4,
+      "postId": 2,
+      "authorName": "Ульяна Бабушкина",
+      "text": "расскажи про эту соц сеть ",
+      "date": "2026-12-11T20:12:48.245Z",
+      "userId": 3
+    },
+    {
+      "id": 5,
+      "postId": 2,
+      "authorName": "Иван Иванов",
+      "text": "как стать админом?",
+      "date": "2026-12-11T20:13:56.675Z",
+      "userId": 2
+    },
+    {
+      "id": 6,
+      "postId": 1,
+      "authorName": "Иван Иванов",
+      "text": "спасибо!",
+      "date": "2026-12-11T20:14:14.104Z",
+      "userId": 2
+    },
+    {
+      "id": 7,
+      "postId": 3,
+      "authorName": "Администратор",
+      "text": "ghb",
+      "date": "2026-12-12T17:48:03.264Z",
+      "userId": 1
+    },
+    {
+      "id": 8,
+      "postId": 4,
+      "authorName": "Администратор",
+      "text": "прив",
+      "date": "2026-12-12T17:54:25.157Z",
+      "userId": 1
+    },
+    {
+      "postId": 3,
+      "authorName": "Администратор",
+      "text": "fej",
+      "date": "2026-12-14T12:03:28.874Z",
+      "userId": 1,
+      "id": "cd11061e1a0e"
+    }
+  ],
+  "subscriptions": [
+    {
+      "id": 1,
+      "followerId": 2,
+      "followingId": 1
+    },
+    {
+      "id": 3,
+      "followerId": 3,
+      "followingId": 2
+    },
+    {
+      "id": 4,
+      "followerId": 3,
+      "followingId": 1
+    },
+    {
+      "followerId": 4,
+      "followingId": 1,
+      "id": 7
+    },
+    {
+      "followerId": 5,
+      "followingId": 1,
+      "id": 8
+    },
+    {
+      "followerId": 5,
+      "followingId": 4,
+      "id": 9
+    },
+    {
+      "followerId": 1,
+      "followingId": 3,
+      "id": 10
+    },
+    {
+      "followerId": 1,
+      "followingId": 2,
+      "id": 11
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

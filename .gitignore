@@ -1,0 +1,15 @@
+# Node
+node_modules/
+*.log
+
+# Angular
+.angular/
+dist/
+*.tsbuildinfo
+
+# IDE
+.idea/
+.vscode/
+
+# System
+.DS_Store

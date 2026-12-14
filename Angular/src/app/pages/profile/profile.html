@@ -1,0 +1,199 @@
+<div class="profile-container">
+  @if (user) {
+    <header class="profile-header">
+      <a routerLink="/feed" class="back-link">← Назад в ленту</a>
+    </header>
+
+    <div class="profile-card">
+      <div class="avatar-section">
+        @if (user.avatar?.startsWith('http')) {
+          <img [src]="user.avatar" alt="Avatar" class="avatar-img">
+        } @else {
+          <div class="avatar-emoji-display">{{ user.avatar || '👤' }}</div>
+        }
+      </div>
+
+      <div class="info-section">
+        <h2>{{ user.name }}</h2>
+        <p class="email">{{ user.email }}</p>
+
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px; flex-wrap: wrap;">
+          @if (isOwnProfile) {
+            <button class="subscribe-btn" style="background-color: #f0f0f0; color: #111; border: 1px solid #ddd;" (click)="openEditModal()">
+              ✏️ Редактировать профиль
+            </button>
+            <button class="subscribe-btn" style="background-color: #f0f0f0; color: #111; border: 1px solid #ddd;" (click)="openPasswordModal()">
+              🔑 Сменить пароль
+            </button>
+          } @else if (currentUser) {
+            <button class="subscribe-btn" [class.subscribed]="isSubscribed" (click)="toggleSubscription()">
+              {{ isSubscribed ? 'Отписаться' : 'Подписаться' }}
+            </button>
+          }
+
+          <span class="role-badge" [class.admin]="user.role === 'admin'">
+            {{ user.role === 'admin' ? 'Администратор' : 'Пользователь' }}
+          </span>
+        </div>
+
+        <!-- ПРЕЗЕНТАБЕЛЬНАЯ СТАТИСТИКА -->
+        <div class="profile-stats">
+          <div class="stat-box">
+            <span class="stat-number">{{ followersCount }}</span>
+            <span class="stat-label">подписчиков</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-number">{{ followingCount }}</span>
+            <span class="stat-label">подписок</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-number">{{ userPosts.length }}</span>
+            <span class="stat-label">постов</span>
+          </div>
+        </div>
+
+        <p class="bio" style="margin-top: 15px;">{{ user.bio || 'Пользователь пока ничего не рассказал о себе.' }}</p>
+      </div>
+    </div>
+
+    <div class="user-posts-section">
+      <h3>Посты пользователя ({{ userPosts.length }})</h3>
+
+      <div class="posts-list">
+        @for (post of userPosts; track post.id) {
+          <div class="post-card">
+            <div class="post-header">
+              <strong>{{ post.authorName }}</strong>
+              <span class="date">{{ post.date | date:'dd.MM.yyyy HH:mm' }}</span>
+            </div>
+            <p>{{ post.text }}</p>
+
+            <div class="post-footer">
+              <button class="like-btn" [class.liked]="isLiked(post)" (click)="likePost(post)">
+                ❤️ {{ post.likes }}
+              </button>
+
+              @if (currentUser?.role === 'admin' || currentUser?.id?.toString() === post.userId?.toString()) {
+                <button class="delete-btn" (click)="deletePost(post.id)">🗑️ Удалить</button>
+              }
+            </div>
+
+            <div class="comments-section">
+              <h4>Комментарии ({{ comments[post.id!]?.length || 0 }})</h4>
+
+              <div class="comments-list">
+                @for (comment of comments[post.id!] | slice:0:(expandedComments[post.id!] ? 1000 : 3); track comment.id) {
+                  <div class="comment">
+                    <a [routerLink]="['/profile', comment.userId]" class="author-link">
+                      <strong>{{ comment.authorName }}</strong>
+                    </a>
+                    <span class="comment-date">{{ comment.date | date:'dd.MM.yyyy HH:mm' }}</span>
+                    <p>{{ comment.text }}</p>
+                  </div>
+                }
+              </div>
+
+              @if (comments[post.id!]?.length > 3) {
+                <button class="show-more-btn" (click)="toggleComments(post.id!)">
+                  {{ expandedComments[post.id!] ? 'Скрыть комментарии' : 'Показать все комментарии (' + comments[post.id!].length + ')' }}
+                </button>
+              }
+
+              <div class="add-comment">
+                <input type="text" [(ngModel)]="newCommentText[post.id!]" placeholder="Написать комментарий...">
+                <button (click)="addComment(post.id!)">Отправить</button>
+              </div>
+            </div>
+          </div>
+        } @empty {
+          <p class="empty-text">У этого пользователя пока нет постов.</p>
+        }
+      </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО РЕДАКТИРОВАНИЯ ПРОФИЛЯ -->
+    @if (showEditModal) {
+      <div class="modal-overlay">
+        <div class="modal-content">
+          <h3>Редактировать профиль</h3>
+
+          <div class="form-group">
+            <label>Имя:</label>
+            <input type="text" [(ngModel)]="editName">
+          </div>
+
+          <div class="form-group">
+            <label>Выберите аватар:</label>
+            <div class="avatar-picker">
+              @for (emoji of availableAvatars; track emoji) {
+                <button
+                  type="button"
+                  class="avatar-option"
+                  [class.selected]="editAvatar === emoji"
+                  (click)="editAvatar = emoji">
+                  {{ emoji }}
+                </button>
+              }
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>О себе:</label>
+            <textarea [(ngModel)]="editBio" rows="3"></textarea>
+          </div>
+
+          <div class="modal-buttons">
+            <button class="btn-cancel" (click)="showEditModal = false">Отмена</button>
+            <button class="btn-save" (click)="saveProfile()">Сохранить</button>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- МОДАЛЬНОЕ ОКНО СМЕНЫ ПАРОЛЯ -->
+    @if (showPasswordModal) {
+      <div class="modal-overlay">
+        <div class="modal-content" style="max-width: 400px;">
+          <h3>Смена пароля</h3>
+          <div class="form-group">
+            <label>Старый пароль:</label>
+            <input type="password" [(ngModel)]="oldPassword">
+          </div>
+          <div class="form-group">
+            <label>Новый пароль:</label>
+            <input type="password" [(ngModel)]="newPassword">
+          </div>
+          @if (passwordError) {
+            <p class="error" style="color: red;">{{ passwordError }}</p>
+          }
+          <div class="modal-buttons">
+            <button class="btn-cancel" (click)="showPasswordModal = false">Отмена</button>
+            <button class="btn-save" (click)="changePassword()">Сохранить</button>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- МОДАЛЬНОЕ ОКНО УДАЛЕНИЯ ПОСТА -->
+    @if (showDeleteModal) {
+      <div class="modal-overlay">
+        <div class="modal-content" style="max-width: 400px;">
+          <h3 style="margin-bottom: 15px;">Удаление поста</h3>
+          <p style="margin-bottom: 25px; color: #555;">Вы уверены, что хотите удалить этот пост?</p>
+
+          <div class="modal-buttons">
+            <button class="btn-cancel" (click)="showDeleteModal = false">Отмена</button>
+            <button class="btn-save" style="background-color: #dc2626;" (click)="confirmDelete()">
+              Удалить
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+
+  } @else {
+    <div style="text-align: center; margin-top: 50px; color: #888;">
+      <p>Загрузка профиля...</p>
+    </div>
+  }
+</div>
