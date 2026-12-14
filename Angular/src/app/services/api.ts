@@ -9,7 +9,7 @@ import { Subscription } from '../models/subscription.model';
 
 @Injectable({ providedIn: 'root' })
 export class ApiService {
-  private apiUrl = 'http://localhost:3000'; // Или '/api', если используете прокси
+  private apiUrl = ''; // Или '/api', если используете прокси
 
   constructor(private http: HttpClient) { }
 

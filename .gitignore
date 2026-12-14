@@ -4,7 +4,7 @@ node_modules/
 
 # Angular
 .angular/
-dist/
+# dist/          <-- закомментировано, чтобы Angular/dist попал в Git
 *.tsbuildinfo
 
 # IDE

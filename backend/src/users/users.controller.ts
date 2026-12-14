@@ -15,7 +15,7 @@ export class UsersController {
   @Post('login')
   async login(@Body() body: { email: string; password: string }, @Res({ passthrough: true }) res: Response) {
     const result = await this.usersService.login(body.email, body.password);
-    res.cookie('access_token', result.access_token, { httpOnly: true, secure: false, sameSite: 'lax', maxAge: 3600000, path: '/' });
+    res.cookie('access_token', result.access_token, { httpOnly: true, secure: true, sameSite: 'none', maxAge: 3600000, path: '/' });
     return result;
   }
 
